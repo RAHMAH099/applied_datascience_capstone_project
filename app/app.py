@@ -4,7 +4,7 @@ from PIL import Image, UnidentifiedImageError
 from huggingface_hub import hf_hub_download
 from tensorflow import keras
 
-REPO_ID = "nattly/bean-leaf-mobilenetv2"   # change to Joanitah's repo once her model is checked
+REPO_ID = "nattly/bean-leaf-mobilenetv2"   
 CLASS_NAMES = ["angular_leaf_spot", "bean_rust", "healthy"]
 NICE = {"angular_leaf_spot": "Angular leaf spot",
         "bean_rust": "Bean rust",
@@ -61,4 +61,18 @@ if file is not None:
     top, second = CLASS_NAMES[order[0]], CLASS_NAMES[order[1]]
     confidence = float(probs[order[0]])
 
-    if confidence
+    if confidence < LOW_CONFIDENCE:
+        st.warning(
+            f"We are not sure. The closest match is **{NICE[top]}** ({confidence:.0%}), "
+            "but this may not be a clear bean leaf. Please take a closer photo in good "
+            "light, or ask an extension officer.")
+    else:
+        if top == "healthy":
+            st.success(f"If this is a bean leaf: **{NICE[top]}** ({confidence:.0%} sure)")
+        else:
+            st.error(f"If this is a bean leaf: **{NICE[top]}** ({confidence:.0%} sure)")
+        st.write(ADVICE[top])
+        st.caption(f"Second most likely: {NICE[second]} ({float(probs[order[1]]):.0%})")
+
+    st.caption("This app gives guidance only and can make mistakes. Please confirm with an "
+               "agricultural extension officer before treating your crop.")
