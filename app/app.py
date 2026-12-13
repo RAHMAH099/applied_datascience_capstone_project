@@ -4,7 +4,7 @@ from PIL import Image, UnidentifiedImageError
 from huggingface_hub import hf_hub_download
 from tensorflow import keras
 
-REPO_ID = "nattly/bean-leaf-mobilenetv2"
+REPO_ID = "nattly/bean-leaf-mobilenetv2"   # change to Joanitah's repo once her model is checked
 CLASS_NAMES = ["angular_leaf_spot", "bean_rust", "healthy"]
 NICE = {"angular_leaf_spot": "Angular leaf spot",
         "bean_rust": "Bean rust",
@@ -31,6 +31,9 @@ def load_model():
 st.title("🌱 Bean Leaf Doctor")
 st.write("Take or upload a clear photo of **one bean leaf** to check for "
          "angular leaf spot or bean rust.")
+st.info("This app only knows bean leaves. It cannot tell if a photo is not a bean leaf "
+        "(for example a flower, another plant or an object). If your photo is not a single "
+        "bean leaf, please ignore the result.")
 
 source = st.radio("Photo source", ["Upload a photo", "Use camera"], horizontal=True)
 file = (st.file_uploader("Choose a leaf photo", type=["jpg", "jpeg", "png"])
@@ -58,18 +61,4 @@ if file is not None:
     top, second = CLASS_NAMES[order[0]], CLASS_NAMES[order[1]]
     confidence = float(probs[order[0]])
 
-    if confidence < LOW_CONFIDENCE:
-        st.warning(
-            f"We are not sure. The closest match is **{NICE[top]}** ({confidence:.0%}), "
-            "but this may not be a clear bean leaf. Please take a closer photo in good "
-            "light, or ask an extension officer.")
-    else:
-        if top == "healthy":
-            st.success(f"Result: **{NICE[top]}** ({confidence:.0%} sure)")
-        else:
-            st.error(f"Result: **{NICE[top]}** ({confidence:.0%} sure)")
-        st.write(ADVICE[top])
-        st.caption(f"Second most likely: {NICE[second]} ({float(probs[order[1]]):.0%})")
-
-    st.caption("This app gives guidance only and can make mistakes. Please confirm with an "
-               "agricultural extension officer before treating your crop.")
+    if confidence
