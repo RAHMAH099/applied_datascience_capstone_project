@@ -47,11 +47,32 @@ MobileNetV2 per-class F1: angular leaf spot 0.93, bean rust 0.91, healthy 0.99.
 **Errors:** MobileNetV2 made 7 mistakes out of 128. Five were bean rust predicted
 as angular leaf spot (both diseases cause spots), one was angular leaf spot
 predicted as bean rust, and one was bean rust predicted as healthy.
+The wrong predictions ranged from 49% to 98% confidence, so confidence alone
+cannot be used to catch every mistake.
+
+
+## The app
+The Streamlit app (link at the top) lets a user upload a leaf photo or use the
+phone camera. It shows the predicted class in plain words, the confidence, the
+second most likely class, and simple advice. It shows a clear error for files
+that are not images or are too small, and a warning when the model is not sure.
+It works on a phone and a computer.
 
 
 ## Responsible use
-- A diseased leaf predicted as healthy could lead a farmer to skip treatment; a wrong disease could lead to the wrong treatment. The app shows confidence and the second most likely class, warns when it is unsure, and advises confirming with an agricultural extension officer.
-- The data comes from one source in Uganda, so the model may work less well on other varieties, cameras, lighting or regions. The dataset card gives little detail on how images were collected and labelled.
+- A diseased leaf predicted as healthy could lead a farmer to skip treatment,
+  and the wrong disease could lead to the wrong treatment. In our test, one
+  bean rust leaf was predicted as healthy with 98% confidence.
+- The model's confidence is not a guarantee. Wrong predictions ranged from 49%
+  to 98% confidence, so the app always advises confirming with an agricultural
+  extension officer.
+- The model only knows three classes. It cannot tell when a photo is not a bean
+  leaf: in our own testing, a photo of a flower was labelled "healthy" with
+  very high confidence. The app therefore shows a notice that it only knows
+  bean leaves and that results for other photos should be ignored.
+- The data comes from one source in Uganda, so the model may work less well on
+  other bean varieties, cameras, lighting or regions. The dataset card gives
+  little detail on how images were collected and labelled.
 
 ## How to run
 ```bash
@@ -64,9 +85,20 @@ The app downloads the trained model from Hugging Face on first start.
 To retrain, run the notebooks in order startind with the EDA and the the modelling and evaluation (a GPU runtime in Google Colab is recommended for each).
 
 ## Limitations and possible improvements
-- Only three classes; it cannot say "this is not a bean leaf" and always returns one of the three answers.
+**Limitations**
+- Only three classes. There is no "not a bean leaf" class, so photos of flowers,
+  other plants or objects still get one of the three answers, often with high
+  confidence. A confidence threshold does not fix this.
 - Small test set (128 images), so accuracy may differ by a few points on new data.
-- Improvements: add a "not a leaf" class, collect photos from more regions and phones, add more diseases, test on real farmer photos.
+- Training photos come from one source, so results on other phones, fields and
+  varieties are untested.
+- Bean rust and angular leaf spot are the most confused pair.
+
+**Possible improvements**
+- Add a fourth class, "not a bean leaf", trained on photos of flowers, other
+  plants, hands, soil and objects.
+- Collect photos from more regions and phones, and test on real farmer photos.
+- Add more diseases and pests.
 
 ## Contributions
 - **Namugwanya Rahmah:**
