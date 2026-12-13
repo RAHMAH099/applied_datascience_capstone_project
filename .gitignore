@@ -1,0 +1,5 @@
+*.keras
+*.h5
+outputs/
+.env
+__pycache__/
