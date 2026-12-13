@@ -1,11 +1,15 @@
 # Bean Leaf Disease Detection
 
 Applied Data Science Capstone Project, December 2026
+
 **Group members:** Namugwanya Rahmah and Nattabi Joanitah
 
-**Hosted app:** [paste Streamlit link]
+
+**Hosted app:** https://bean-leaf-doctor.streamlit.app/
+
 **Model on Hugging Face:** https://huggingface.co/nattly/bean-leaf-mobilenetv2
-**Video presentation:** [paste video link]
+
+**Video presentation:** 
 
 ## Problem
 Smallholder bean farmers in Uganda often cannot identify leaf diseases early,
@@ -57,7 +61,7 @@ pip install -r requirements.txt
 streamlit run app/app.py
 ```
 The app downloads the trained model from Hugging Face on first start.
-To retrain, run the notebooks in `notebooks/` in order (a GPU runtime such as Google Colab is recommended).
+To retrain, run the notebooks in order startind with the EDA and the the modelling and evaluation (a GPU runtime in Google Colab is recommended for each).
 
 ## Limitations and possible improvements
 - Only three classes; it cannot say "this is not a bean leaf" and always returns one of the three answers.
@@ -65,11 +69,18 @@ To retrain, run the notebooks in `notebooks/` in order (a GPU runtime such as Go
 - Improvements: add a "not a leaf" class, collect photos from more regions and phones, add more diseases, test on real farmer photos.
 
 ## Contributions
-- **Namugwanya Rahmah:** [list exactly what you did]
-- **Nattabi Joanitah:** [list exactly what she did]
+- **Namugwanya Rahmah:**
+EDA notebook
+Streamlit app and deployment
+README
+
+- **Nattabi Joanitah:**
+Modelling and evaluation notebook (run it herself)
+Upload the model to her own Hugging Face account
+requirements.txt and .gitignore
+
 
 ## Sources and acknowledgements
 - Beans dataset, Makerere AI Lab.
 - MobileNetV2 architecture with ImageNet pretrained weights, via Keras / TensorFlow.
 - Libraries: TensorFlow/Keras, Hugging Face datasets and hub, scikit-learn, pandas, matplotlib, Streamlit.
-- AI assistance: Claude (Anthropic) was used for guidance and code drafts; we reviewed, ran and adapted the code ourselves. 
