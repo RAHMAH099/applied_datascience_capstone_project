@@ -75,8 +75,8 @@ Streamlit app and deployment
 README
 
 - **Nattabi Joanitah:**
-Modelling and evaluation notebook (run it herself)
-Upload the model to her own Hugging Face account
+Modelling and evaluation notebook 
+Upload the model to Hugging Face account
 requirements.txt and .gitignore
 
 
