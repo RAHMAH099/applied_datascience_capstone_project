@@ -9,7 +9,8 @@ Applied Data Science Capstone Project, December 2026
 
 **Model on Hugging Face:** https://huggingface.co/nattly/bean-leaf-mobilenetv2
 
-**Video presentation:** 
+**Video presentation:** https://drive.google.com/file/d/1erLuTCQncSmL9Kn0ADIGRBlj86jGZwCk/view?usp=sharing
+                        
 
 ## Problem
 Smallholder bean farmers in Uganda often cannot identify leaf diseases early,
