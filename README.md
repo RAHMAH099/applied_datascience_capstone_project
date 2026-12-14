@@ -10,6 +10,7 @@ Applied Data Science Capstone Project, December 2026
 **Model on Hugging Face:** https://huggingface.co/nattly/bean-leaf-mobilenetv2
 
 **Video presentation:** https://drive.google.com/file/d/1erLuTCQncSmL9Kn0ADIGRBlj86jGZwCk/view?usp=sharing
+                        https://drive.google.com/file/d/17h4KuRgu6OqJRX3TUQ27ZSF-_wy28Ito/view?usp=sharing
                         
 
 ## Problem
